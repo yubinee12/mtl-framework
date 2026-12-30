@@ -206,6 +206,7 @@ h3{font-weight:700}
 .one{font-size:16px}
 .hl{background:none;color:var(--blue);padding:0}
 /* hero */
+.ntopr{display:flex;align-items:center;gap:14px}.nbtn{display:inline-block;background:#fff;color:#06281A;font-weight:800;font-size:14px;padding:9px 18px;border-radius:99px;text-decoration:none;position:relative;z-index:3;transition:.2s}.nbtn:hover{background:#2FB36A;color:#fff}
 .nhero{position:relative;min-height:100vh;background:#06281A;color:#fff;overflow:hidden;display:flex;flex-direction:column}
 .nhero .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
 .nhero .b1{width:70vw;height:70vw;left:-20vw;bottom:-35vw;background:#13854B}
@@ -310,7 +311,7 @@ footer{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--g
 .mnote{position:absolute;left:26px;right:26px;bottom:22px;font-size:14px;color:#8A978F;line-height:1.5;margin:0}
 .msub{background:#fff;border:1.5px solid #0E1F16;border-radius:10px;padding:10px 14px;font-size:21px;font-weight:500}
 .msub small{display:block;font-size:13px;font-weight:700;color:#5B6660}
-.msub.bold{border-width:3px}
+.msub.bold{border-width:3px}.mopt{margin-top:6px;font-size:10.5px;line-height:15px;color:#6B7079;font-weight:500;white-space:nowrap}.mopt b{color:#1F7A45;font-weight:700;margin-right:3px}
 .mtabs{display:flex;gap:8px;margin-top:38px}.mtabs span{flex:1;text-align:center;border:2px solid #167A45;color:#167A45;font-weight:800;border-radius:8px;padding:10px 0;font-size:18px}
 .mcur{font-size:15px;font-weight:800;margin:24px 0 8px}
 .mtask{border:1.5px solid #0E1F16;border-radius:10px;padding:10px 14px;margin-bottom:12px}
@@ -408,7 +409,7 @@ footer{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--g
 <body>
 <header class="nhero">
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-<div class="ntop"><div class="logo">HERO MTL<small>DIAGNOSIS TEAM</small></div><div class="ntag">2026 / 12 / WEEK 4</div></div>
+<div class="ntop"><div class="logo">HERO MTL<small>DIAGNOSIS TEAM</small></div><div class="ntopr"><a class="nbtn" href="https://app.notion.com/p/MTL-446235f88bd3807e8368e33b1a1f6822?source=copy_link" target="_blank" rel="noopener">노션에서 보기 ↗</a><div class="ntag">2026 / 12 / WEEK 4</div></div></div>
 <div class="nbody">
 <div class="nhead">
 <span class="ntag">한계도전 MTL 성능 개선 프레임워크</span>
@@ -1169,8 +1170,8 @@ M.nodes.push({id:'mh',x:66,y:20,w:1400,h:180,cls:'lbh',html:'<span class="lbe">�
 M.nodes.push({id:'k1',x:66,y:215,w:446,h:540,cls:'mcard',html:head('1단계','데이터','79')+'<div class="mrows">'+row('워치 (Fitbit)',12)+row('폰 (자동 수집)',9)+row('앱 기록, 참여 관리',8)+row('앱 일일 설문 (EMA)',4)+row('설문 척도 (자가보고)',14)+row('방문 면담 (REDCap)',32)+'</div>'});
 M.nodes.push({id:'k2',x:558,y:215,w:280,h:540,cls:'mcard',html:head('2단계','입력 만들기','')});
 M.nodes.push({id:'i1',x:585,y:361,w:228,h:70,cls:'msub',html:'<small>2-0</small>피처 선택'});
-M.nodes.push({id:'i2',x:585,y:480,w:228,h:70,cls:'msub bold',html:'<small>2</small>전처리'});
-M.nodes.push({id:'i3',x:585,y:600,w:228,h:70,cls:'msub',html:'<small>2-1</small>피처 생성'});
+M.nodes.push({id:'i2',x:585,y:480,w:228,h:138,cls:'msub bold',html:'<small>2</small>전처리<div class="mopt">'+[['해상도','1, 6, 12시간, 1일, 7일, 창 전체'],['칸 경계','시계 기준, 사람별 기상 시각'],['창 길이','7일, 14일, 28일'],['간격','겹치지 않게, 7일, 1일']].map(([a,b])=>'<div><b>'+a+'</b> '+b+'</div>').join('')+'</div>'});
+M.nodes.push({id:'i3',x:585,y:667,w:228,h:70,cls:'msub',html:'<small>2-1</small>피처 생성'});
 M.nodes.push({id:'k3',x:884,y:215,w:650,h:540,cls:'mcard',html:head('3단계','모델','81')+
   grp('머신러닝',42,[['선형',6],['확률, 베이지안',4],['트리, 부스팅',8],['해석형',3],['커널, 거리',3],['앙상블',2],['횟수',4],['반복측정',4],['시계열',5],['이상 탐지',3]])+
   grp('생존',14,[['기본, 시간',4],['재발 사건',3],['여러 사건',3],['비선형',4]])+
